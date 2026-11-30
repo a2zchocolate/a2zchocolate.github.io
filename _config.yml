@@ -9,4 +9,6 @@ defaults:
     values: { layout: wiki }
 elsewhere:
   - { label: "GitHub", url: "https://github.com/a2zchocolate" }
+  - { label: "Substack", url: "https://makinotlazy.substack.com" }
+  - { label: "X", url: "https://x.com/makinotlazy" }
   - { label: "小红书", url: "https://xhslink.cn/o/5e0dSc7Yh70" }

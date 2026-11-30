@@ -20,3 +20,8 @@ summary: "Maki's personal wiki: notes on the games she makes, the games she play
 
 **[Salmon Run Minesweeper](/wiki/salmon-run-minesweeper/)** (鲑鱼跑x扫雷)
 : Classic Minesweeper in *Splatoon*'s Salmon Run: collect Golden Eggs, avoid the Small Fry, and race for the global leaderboard. English, 中文 and 日本語.
+
+## Writing
+
+**[What Are the Odds of Being Me?](https://makinotlazy.substack.com/p/what-are-the-odds-of-being-me)** (November 2026)
+: On the intersection of parentification, depression, autism, and asexuality: what started as a probability question, and where the curiosity led. More at [While We're Wondering](https://makinotlazy.substack.com).
