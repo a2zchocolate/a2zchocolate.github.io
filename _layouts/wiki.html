@@ -1,31 +1,57 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: 'en' }}">
+{% assign ui = site.data.ui[page.lang] %}{% assign prefix = "" %}{% assign base = page.url %}
+{% if page.lang == "zh-Hans" %}{% assign prefix = "/zh-hans" %}{% elsif page.lang == "zh-Hant" %}{% assign prefix = "/zh-hant" %}{% endif %}
+{% if prefix != "" %}{% assign base = page.url | remove_first: prefix %}{% endif %}
+{% if page.url == "/404.html" %}{% assign base = "/" %}{% endif %}
+{% capture home %}{{ prefix }}/{% endcapture %}{% capture all %}{{ prefix }}/all/{% endcapture %}<!DOCTYPE html>
+<html lang="{{ page.lang }}">
 <head>
 <meta charset="utf-8">
-<!-- Google Tag Manager -->
+{% if page.lang == "en" and page.url != "/404.html" %}<script>
+// First visit: send readers to the language their browser prefers. A choice made in the picker wins.
+// Only English addresses redirect, so a shared Chinese link always opens as sent.
+{
+  const urls = {"en": "{{ base | relative_url }}", "zh-Hans": "{{ '/zh-hans' | append: base | relative_url }}", "zh-Hant": "{{ '/zh-hant' | append: base | relative_url }}"};
+  const pick = l => /^(yue|zh-yue)\b/i.test(l) ? "zh-Hant" : /^zh\b/i.test(l) ? (/-(hant|tw|hk|mo)\b/i.test(l) ? "zh-Hant" : "zh-Hans") : /^en\b/i.test(l) ? "en" : null;
+  try {
+    localStorage.setItem("wiki-lang-test", "1"); localStorage.removeItem("wiki-lang-test"); // no storage, no redirect
+    const want = localStorage.getItem("wiki-lang") || (navigator.languages || [navigator.language]).map(pick).find(Boolean) || "en";
+    if (want !== "en" && urls[want]) location.replace(urls[want] + location.search + location.hash);
+  } catch (e) {}
+}
+</script>
+{% endif %}<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WDRP6KTJ');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} – {{ site.title }}{% endif %}</title>
-<meta name="description" content="{{ page.summary | default: site.tagline | escape }}">
-<link rel="stylesheet" href="{{ '/assets/wiki.css' | relative_url }}">
+<title>{% if base == "/" and page.url != "/404.html" %}{{ site.title }}{% else %}{{ page.title }} – {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.summary | default: ui.tagline | escape }}">
+{% if page.url != "/404.html" %}<link rel="alternate" hreflang="en" href="{{ site.url }}{{ base }}">
+<link rel="alternate" hreflang="zh-Hans" href="{{ site.url }}/zh-hans{{ base }}">
+<link rel="alternate" hreflang="zh-Hant" href="{{ site.url }}/zh-hant{{ base }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ base }}">
+{% endif %}<link rel="stylesheet" href="{{ '/assets/wiki.css' | relative_url }}">
 </head>
 <body>
 <div class="shell">
   <aside class="side">
-    <a class="mark" href="{{ '/' | relative_url }}">
+    <a class="mark" href="{{ home | relative_url }}">
       <span class="mark-a" aria-hidden="true">巻</span>
-      <span><b>{{ site.title }}</b><small>{{ site.tagline }}</small></span>
+      <span><b>{{ site.title }}</b><small>{{ ui.tagline }}</small></span>
     </a>
-    <nav aria-label="Navigation">
-      <h2>Navigation</h2>
+    <div class="langs" role="group" aria-label="{{ ui.language }}">
+      <a href="{{ base | relative_url }}" lang="en" hreflang="en" data-lang="en"{% if page.lang == "en" %} aria-current="true"{% endif %}>English</a>
+      <a href="{{ '/zh-hans' | append: base | relative_url }}" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans"{% if page.lang == "zh-Hans" %} aria-current="true"{% endif %}>简体</a>
+      <a href="{{ '/zh-hant' | append: base | relative_url }}" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant"{% if page.lang == "zh-Hant" %} aria-current="true"{% endif %}>繁體</a>
+    </div>
+    <nav aria-label="{{ ui.navigation }}">
+      <h2>{{ ui.navigation }}</h2>
       <ul>
-        <li><a href="{{ '/' | relative_url }}">Main page</a></li>
-        <li><a href="{{ '/all/' | relative_url }}">All articles</a></li>
-        <li><a href="#" id="random">Random article</a></li>
-        <li><a href="https://github.com/{{ site.repo }}/commits/main">Recent changes</a></li>
+        <li><a href="{{ home | relative_url }}">{{ ui.main }}</a></li>
+        <li><a href="{{ all | relative_url }}">{{ ui.all }}</a></li>
+        <li><a href="#" id="random">{{ ui.random }}</a></li>
+        <li><a href="https://github.com/{{ site.repo }}/commits/main">{{ ui.changes }}</a></li>
       </ul>
-      <h2>Elsewhere</h2>
+      <h2>{{ ui.elsewhere }}</h2>
       <ul>
         {% for l in site.elsewhere %}<li><a href="{{ l.url }}" rel="noopener">{{ l.label }}</a></li>
         {% endfor %}
@@ -35,15 +61,15 @@
 
   <main class="page">
     <div class="tabs">
-      <span class="tab on">{% if page.url == "/" %}Main page{% else %}Article{% endif %}</span>
+      <span class="tab on">{% if base == "/" %}{{ ui.main }}{% else %}{{ ui.article }}{% endif %}</span>
       <span class="spacer"></span>
-      <a class="tab" href="https://github.com/{{ site.repo }}/blob/main/{{ page.path }}">View source</a>
-      <a class="tab" href="https://github.com/{{ site.repo }}/commits/main/{{ page.path }}">View history</a>
+      <a class="tab" href="https://github.com/{{ site.repo }}/blob/main/{{ page.path }}">{{ ui.source }}</a>
+      <a class="tab" href="https://github.com/{{ site.repo }}/commits/main/{{ page.path }}">{{ ui.history }}</a>
     </div>
 
     <article>
       <h1 class="title">{{ page.title }}</h1>
-      {% if page.url != "/" %}<p class="from">From {{ site.title }}</p>{% endif %}
+      {% if base != "/" %}<p class="from">{{ ui.from }}</p>{% endif %}
 
       {% if page.infobox %}
       <table class="infobox">
@@ -60,12 +86,12 @@
       </div>
 
       {% if page.category %}
-      <div class="cats">Category: <a href="{{ '/all/' | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a></div>
+      <div class="cats">{{ ui.category }}<a href="{{ all | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a></div>
       {% endif %}
     </article>
 
     <footer class="foot">
-      <p>Content by Maki (マキ・巻). Each page's full history is on <a href="https://github.com/{{ site.repo }}">GitHub</a>.</p>
+      <p>{{ ui.foot }}<a href="https://github.com/{{ site.repo }}">GitHub</a>{{ ui.foot_end }}</p>
     </footer>
   </main>
 </div>
@@ -77,7 +103,7 @@
   const hs = content ? [...content.querySelectorAll("h2, h3")] : [];
   if (hs.length >= 3) {
     const box = document.createElement("nav");
-    box.className = "toc"; box.setAttribute("aria-label", "Contents");
+    box.className = "toc"; box.setAttribute("aria-label", "{{ ui.contents }}");
     let n2 = 0, n3 = 0;
     const items = hs.map(h => {
       if (!h.id) h.id = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-");
@@ -90,14 +116,16 @@
       a.append(s, " " + h.textContent);
       li.append(a); return li;
     });
-    const title = document.createElement("div"); title.className = "toc-t"; title.textContent = "Contents";
+    const title = document.createElement("div"); title.className = "toc-t"; title.textContent = "{{ ui.contents }}";
     const ul = document.createElement("ul"); ul.append(...items);
     box.append(title, ul);
     const first = content.querySelector("h2");
     first.parentNode.insertBefore(box, first);
   }
+  // Language picker: remember the choice.
+  for (const a of document.querySelectorAll("[data-lang]")) a.addEventListener("click", () => { try { localStorage.setItem("wiki-lang", a.dataset.lang); } catch (e) {} });
   // Random article.
-  const pages = [{% assign arts = site.pages | where_exp: "p", "p.category" %}{% for p in arts %}"{{ p.url | relative_url }}"{% unless forloop.last %},{% endunless %}{% endfor %}];
+  const pages = [{% assign arts = site.pages | where: "lang", page.lang | where_exp: "p", "p.category" %}{% for p in arts %}"{{ p.url | relative_url }}"{% unless forloop.last %},{% endunless %}{% endfor %}];
   const r = document.getElementById("random");
   if (r) r.addEventListener("click", e => { e.preventDefault(); if (pages.length) location.href = pages[Math.floor(Math.random() * pages.length)]; });
 }

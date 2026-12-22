@@ -24,6 +24,7 @@ The player types a question in English or Chinese. The Spire replies with one it
 The deck holds more than 1,100 cards, relics, potions and events, all with their official English and Chinese names.
 
 ## See also
+- [Songsoul](/wiki/songsoul/)
 - [Splatoon Weapon Guesser](/wiki/splatoon-weapon-guesser/)
 - [Salmon Run Minesweeper](/wiki/salmon-run-minesweeper/)
 - [Spire Codex](https://spire-codex.com), the source of the item names

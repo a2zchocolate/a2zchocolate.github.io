@@ -1,12 +1,16 @@
 title: Maki's Wiki
-tagline: What Maki builds, plays and thinks about
+url: https://a2zchocolate.github.io
 repo: a2zchocolate/a2zchocolate.github.io
 markdown: kramdown
 permalink: pretty
-exclude: [README.md, preview.py, _preview]
+exclude: [README.md, preview.py, build_hant.py, _preview]
 defaults:
   - scope: { path: "" }
-    values: { layout: wiki }
+    values: { layout: wiki, lang: en }
+  - scope: { path: "zh-hans" }
+    values: { lang: zh-Hans }
+  - scope: { path: "zh-hant" }
+    values: { lang: zh-Hant }
 elsewhere:
   - { label: "GitHub", url: "https://github.com/a2zchocolate" }
   - { label: "Substack", url: "https://makinotlazy.substack.com" }

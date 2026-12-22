@@ -34,6 +34,7 @@ There are two difficulties:
 Players who clear a board can save their time under a name of their choice to a global leaderboard, with a separate ranking for each difficulty.
 
 ## See also
+- [Songsoul](/wiki/songsoul/)
 - [Splatoon Weapon Guesser](/wiki/splatoon-weapon-guesser/)
 - [Spire Oracle](/wiki/spire-oracle/)
 

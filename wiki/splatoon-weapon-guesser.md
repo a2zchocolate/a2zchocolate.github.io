@@ -5,7 +5,7 @@ summary: Guess the mystery Splatoon weapon from the attributes it shares with yo
 infobox:
   - [Type, Browser guessing game]
   - [Languages, "English, Chinese, Japanese"]
-  - [Website, "[splatoonguesser.netlify.app](https://splatoonguesser.netlify.app/)"]
+  - [Website, "[splatoon.songsoul.fyi](https://splatoon.songsoul.fyi/)"]
   - [Built with, "React, TypeScript, Vite, Tailwind CSS"]
   - [Hosting, Netlify]
 ---
@@ -30,6 +30,7 @@ Each guess narrows the field until the weapon is found or the guesses run out.
 The interface and weapon names are available in English, Chinese and Japanese, with the language picked automatically from the browser and switchable at any time.
 
 ## See also
+- [Songsoul](/wiki/songsoul/)
 - [Spire Oracle](/wiki/spire-oracle/)
 - [Salmon Run Minesweeper](/wiki/salmon-run-minesweeper/)
 

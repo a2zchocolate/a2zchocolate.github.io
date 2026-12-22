@@ -7,10 +7,17 @@ summary: "Maki's personal wiki: notes on the games she makes, the games she play
 
 **Maki** (マキ・巻) is an economist by training, a gamer by way of a hard few years, and a builder by interest. This wiki collects her notes on the games she makes, the games she plays, and whatever she's chewing on.
 
-<small>{{ site.pages | where_exp: "p", "p.category" | size }} articles so far · [All articles](/all/)</small>
+<small>{{ site.pages | where: "lang", page.lang | where_exp: "p", "p.category" | size }} articles so far · [All articles](/all/)</small>
 </div>
 
+[![Four watercolor postcards, each visited by the Little Soul: a road at dusk, a lake with a lily pad, a sunny windowsill with a birthday cake, and a green field under a blue sky](/assets/songsoul-postcards.webp)](https://songsoul.fyi/gift/)
+
+**[Send someone a song](https://songsoul.fyi/gift/)**: pick a postcard painted for a song, write a few lines, and your friend gets a letter to open. Free, from the [Songsoul gift shop](https://songsoul.fyi/gift/) (灵魂礼品店).
+
 ## Projects
+
+**[Songsoul](/wiki/songsoul/)** (灵魂唱片行)
+: A small online record store where each record is a quiz: answer 12 questions and find out which of the artist's songs is your soul. 简体 and 繁體中文.
 
 **[Spire Oracle](/wiki/spire-oracle/)** (问问尖塔)
 : Ask anything and get an answer in the form of a single *Slay the Spire 2* card, relic, potion or event, with a short reading. English and 中文.

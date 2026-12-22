@@ -1,0 +1,52 @@
+# Interface text for each language. zh-Hant is written by hand too, so check it when zh-Hans changes.
+en:
+  tagline: What Maki builds, plays and thinks about
+  language: Language
+  navigation: Navigation
+  main: Main page
+  all: All articles
+  random: Random article
+  changes: Recent changes
+  elsewhere: Elsewhere
+  article: Article
+  source: View source
+  history: View history
+  from: "From Maki's Wiki"
+  contents: Contents
+  category: "Category: "
+  foot: "Content by Maki (マキ・巻). Each page's full history is on "
+  foot_end: "."
+zh-Hans:
+  tagline: Maki 做的、玩的和在想的
+  language: 语言
+  navigation: 导航
+  main: 首页
+  all: 所有条目
+  random: 随机条目
+  changes: 最近更改
+  elsewhere: 别处
+  article: 条目
+  source: 查看源代码
+  history: 查看历史
+  from: "来自 Maki's Wiki"
+  contents: 目录
+  category: 分类：
+  foot: "内容由 Maki（マキ・巻）撰写。每个页面的完整历史都在 "
+  foot_end: " 上。"
+zh-Hant:
+  tagline: Maki 做的、玩的和在想的
+  language: 語言
+  navigation: 導覽
+  main: 首頁
+  all: 所有條目
+  random: 隨機條目
+  changes: 近期變更
+  elsewhere: 別處
+  article: 條目
+  source: 檢視原始碼
+  history: 檢視歷史
+  from: "來自 Maki's Wiki"
+  contents: 目錄
+  category: 分類：
+  foot: "內容由 Maki（マキ・巻）撰寫。每個頁面的完整歷史都在 "
+  foot_end: " 上。"
